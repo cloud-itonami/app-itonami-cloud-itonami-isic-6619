@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-661-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic6619",
+  "ontologySha256": "754457330df8ed78f20900ca388d4a04fff352a11bedb49e9a03de35afce4dd3",
+  "ontologyMetadataSha256": "46aa39341523021e90617a0901ff7b579269fab0c4e232ec87f9cd6dd801c1c2",
+  "sdkTreeSha256": "8d56a450c6a02282e47184cfe7846581fe04a1fdd95c536b8629fac6d6af418c",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "d2e0108edfda4d9b7500f9a13eea22c5ecdd615063f6c79c75448d2faaad1bcd"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "916839130b362a0f50fe2885650142953bd1a2598d6888fd1344977614dd5611"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "9145623ab401227692dd89d74c207353b5215eda8caaed163e15491bf92e0b83"
+    },
+    {
+      "path": "sdk/ontology/actions/executeFraudScreening.ts",
+      "sha256": "18eb4138108e051781fa2e6f40d18a56958ecb6119a6a67e931d84a1c5dc1969"
+    },
+    {
+      "path": "sdk/ontology/actions/finalizeSettlementBatch.ts",
+      "sha256": "28ec716b8c1afde85aec45a859f333e203287bf5da9357eb188c09eabb06b8de"
+    },
+    {
+      "path": "sdk/ontology/actions/haltProcessingActor.ts",
+      "sha256": "f51ed56e67f0cb0e83b3ccfc454e61ba6dcc543a62b0741ba792fc338f5cbad5"
+    },
+    {
+      "path": "sdk/ontology/actions/intakeTransaction.ts",
+      "sha256": "ca74a311dd5e8a9e944320a619310884d4b3bf6218c27156612ea0827bb8aad1"
+    },
+    {
+      "path": "sdk/ontology/actions/releaseChargebackHold.ts",
+      "sha256": "e4e7a3d50cbe91090d2dee343b3595fb77bb7b6f26f894c85f62720cf8d08875"
+    },
+    {
+      "path": "sdk/ontology/actions/runJurisdictionAssessment.ts",
+      "sha256": "950aff64d21cf508173068dd78273376d4f574dd194def6cfd9a4f5c0f86e3f3"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "08952845a7b42e8dc59190dde0795affe8b0c4b52bf3fc0a3ff10c19d2b3730b"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "9e82dd725b6fda4c6914754c54f8ae8b1b3d669ac1d49310f479fc4859060f58"
+    },
+    {
+      "path": "sdk/ontology/objects/ChargebackHold.ts",
+      "sha256": "6288e3149e29b3d2684ea92aca49b7c9ca54e073be7fbbe2e6b49362f3992e19"
+    },
+    {
+      "path": "sdk/ontology/objects/FraudScreeningResult.ts",
+      "sha256": "d28ffe9c7902ef8578e0cc02570c3ad86554cf1036974ad0c36a62967e2b5a27"
+    },
+    {
+      "path": "sdk/ontology/objects/JurisdictionAssessment.ts",
+      "sha256": "0f1e0a544cec86951bb10ff8b33077f24432fad9d7167ef2c70b9f38389885f6"
+    },
+    {
+      "path": "sdk/ontology/objects/ProcessingActor.ts",
+      "sha256": "42dc24bd0f9fa73d10c22aa81c59451b9f515cc735c6e3803329322a8b755d98"
+    },
+    {
+      "path": "sdk/ontology/objects/SettlementBatch.ts",
+      "sha256": "e64a234a37f9c3c4a40a59c7838ac151702161a645258b9f554f77434cfc2b50"
+    },
+    {
+      "path": "sdk/ontology/objects/TransactionRecord.ts",
+      "sha256": "25861d7db4c0c62da20b09e6b299e2d0f8bc03063bfdeabf63dcb1d082fe8684"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

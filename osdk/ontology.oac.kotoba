@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-6619
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.cardtransactionsettlement.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-6619")
+  (:iri-base "https://itonami.cloud/ns/card-transaction-settlement#")
+
+  (class :card-transaction-settlement/TransactionRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:card-transaction-settlement/DomainGovernedArtifact])
+    (:primary-key :card-transaction-settlement/entityId)
+    (:required [:card-transaction-settlement/entityId :card-transaction-settlement/cardNumberHash :card-transaction-settlement/amountMinor :card-transaction-settlement/currencyCode :card-transaction-settlement/merchantCategoryCode :card-transaction-settlement/intakeTimestamp :card-transaction-settlement/settlementStatus])
+    (:invariant "A settlement batch cannot be finalized unless all contained transactions have passed fraud screening and jurisdiction assessment.")
+    (:meaning "governor"))
+
+  (class :card-transaction-settlement/JurisdictionAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:card-transaction-settlement/DomainGovernedArtifact])
+    (:primary-key :card-transaction-settlement/entityId)
+    (:required [:card-transaction-settlement/entityId :card-transaction-settlement/merchantCountryCode :card-transaction-settlement/cardholderCountryCode :card-transaction-settlement/applicableRegulation :card-transaction-settlement/complianceScore :card-transaction-settlement/assessmentTimestamp :card-transaction-settlement/isCrossBorder])
+    (:invariant "A transaction record cannot transition to jurisdiction assessment until intake validation confirms required fields and schema conformance.")
+    (:meaning "gate"))
+
+  (class :card-transaction-settlement/FraudScreeningResult
+    (:extends [:kotoba/Resource])
+    (:implements [:card-transaction-settlement/DomainGovernedArtifact])
+    (:primary-key :card-transaction-settlement/entityId)
+    (:required [:card-transaction-settlement/entityId :card-transaction-settlement/riskScore :card-transaction-settlement/screeningModelVersion :card-transaction-settlement/disposition :card-transaction-settlement/screeningTimestamp :card-transaction-settlement/isEscalatedToHuman])
+    (:invariant "Every chargeback hold must have a corresponding immutable audit entry recording the hold placement, reason code, and responsible actor.")
+    (:meaning "audit-ledger"))
+
+  (class :card-transaction-settlement/SettlementBatch
+    (:extends [:kotoba/Resource])
+    (:implements [:card-transaction-settlement/DomainGovernedArtifact])
+    (:primary-key :card-transaction-settlement/entityId)
+    (:required [:card-transaction-settlement/entityId :card-transaction-settlement/batchSequenceNumber :card-transaction-settlement/totalAmountMinor :card-transaction-settlement/settlementDate :card-transaction-settlement/networkCode :card-transaction-settlement/isFinalized])
+    (:invariant "Fraud screening must complete before settlement finalization; a transaction with riskScore above threshold cannot enter the settlement batch")
+    (:meaning "phase"))
+
+  (class :card-transaction-settlement/ChargebackHold
+    (:extends [:kotoba/Resource])
+    (:implements [:card-transaction-settlement/DomainGovernedArtifact])
+    (:primary-key :card-transaction-settlement/entityId)
+    (:required [:card-transaction-settlement/entityId :card-transaction-settlement/chargebackAmountMinor :card-transaction-settlement/reasonCode :card-transaction-settlement/holdTimestamp :card-transaction-settlement/releaseDeadline :card-transaction-settlement/isReleased])
+    (:invariant "A processing actor in halted supervision level must reject all new transaction intake and drain its in-flight pipeline before full shutdown.")
+    (:meaning "contract"))
+
+  (class :card-transaction-settlement/ProcessingActor
+    (:extends [:kotoba/Resource])
+    (:implements [:card-transaction-settlement/DomainGovernedArtifact])
+    (:primary-key :card-transaction-settlement/entityId)
+    (:required [:card-transaction-settlement/entityId :card-transaction-settlement/actorName :card-transaction-settlement/graphVersion :card-transaction-settlement/isOnline :card-transaction-settlement/lastHeartbeat :card-transaction-settlement/supervisionLevel])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A deployed instance of the card-processing actor responsible for executing the StateGraph pipeline."))
+
+  (relation :card-transaction-settlement/transactionHasJurisdictionAssessment
+    (:from :card-transaction-settlement/TransactionRecord)
+    (:to :card-transaction-settlement/JurisdictionAssessment)
+    (:foreign-key :card-transaction-settlement/entityId))
+
+  (relation :card-transaction-settlement/transactionHasFraudScreeningResult
+    (:from :card-transaction-settlement/TransactionRecord)
+    (:to :card-transaction-settlement/FraudScreeningResult)
+    (:foreign-key :card-transaction-settlement/entityId))
+
+  (relation :card-transaction-settlement/settlementBatchContainsTransaction
+    (:from :card-transaction-settlement/SettlementBatch)
+    (:to :card-transaction-settlement/TransactionRecord)
+    (:foreign-key :card-transaction-settlement/entityId))
+
+  (relation :card-transaction-settlement/chargebackHoldAppliesToTransaction
+    (:from :card-transaction-settlement/ChargebackHold)
+    (:to :card-transaction-settlement/TransactionRecord)
+    (:foreign-key :card-transaction-settlement/entityId))
+
+  (relation :card-transaction-settlement/processingActorExecutesSettlementBatch
+    (:from :card-transaction-settlement/ProcessingActor)
+    (:to :card-transaction-settlement/SettlementBatch)
+    (:foreign-key :card-transaction-settlement/entityId))
+
+  (action :card-transaction-settlement/intake-transaction
+    (:target :card-transaction-settlement/TransactionRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new transaction record from an incoming card authorization request."))
+
+  (action :card-transaction-settlement/run-jurisdiction-assessment
+    (:target :card-transaction-settlement/JurisdictionAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Evaluate and record the applicable regulatory jurisdiction for a transaction."))
+
+  (action :card-transaction-settlement/execute-fraud-screening
+    (:target :card-transaction-settlement/FraudScreeningResult)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run the fraud detection model against a transaction and record the screening outcome."))
+
+  (action :card-transaction-settlement/finalize-settlement-batch
+    (:target :card-transaction-settlement/SettlementBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a settlement batch as finalized and submit to the card network."))
+
+  (action :card-transaction-settlement/release-chargeback-hold
+    (:target :card-transaction-settlement/ChargebackHold)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Release a chargeback hold after successful resolution or deadline expiry."))
+
+  (action :card-transaction-settlement/halt-processing-actor
+    (:target :card-transaction-settlement/ProcessingActor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Set a processing actor to halted supervision level, stopping all new transaction intake."))
+
+)
