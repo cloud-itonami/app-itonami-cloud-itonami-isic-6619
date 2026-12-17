@@ -1,6 +1,6 @@
-export { ChargebackHold } from './objects/ChargebackHold.js';
-export { FraudScreeningResult } from './objects/FraudScreeningResult.js';
-export { JurisdictionAssessment } from './objects/JurisdictionAssessment.js';
-export { ProcessingActor } from './objects/ProcessingActor.js';
-export { SettlementBatch } from './objects/SettlementBatch.js';
-export { TransactionRecord } from './objects/TransactionRecord.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isic6619ConceptNode } from './objects/Isic6619ConceptNode.js';
+export { Isic6619CrosswalkEdge } from './objects/Isic6619CrosswalkEdge.js';
+export { Isic6619Receipt } from './objects/Isic6619Receipt.js';
+export { Isic6619SchemeEntry } from './objects/Isic6619SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
