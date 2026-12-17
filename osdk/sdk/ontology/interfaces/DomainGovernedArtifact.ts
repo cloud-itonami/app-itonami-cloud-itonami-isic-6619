@@ -19,25 +19,25 @@ export namespace DomainGovernedArtifact {
     /**
      *   display name: 'Egress Permitted',
      *
-     *   description: Green-Cross ADR-2608130100 egress posture (false by default).
+     *   description: True only when a reviewed egress rule allowed external traffic (Green-Cross default is egress-off).
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   display name: 'Execution Mode',
      *
-     *   description: Palantir OSDK governed execution mode.
+     *   description: VALIDATE_ONLY or VALIDATE_AND_EXECUTE.
      */
     readonly executionMode: $PropType['string'] | undefined;
     /**
      *   display name: 'Governance Status',
      *
-     *   description: Fail-closed OSDK governance state.
+     *   description: Governance status label of the artifact.
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   display name: 'Validation Digest',
      *
-     *   description: SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.
+     *   description: SHA-256 of the last VALIDATE_ONLY result.
      */
     readonly validationDigest: $PropType['string'] | undefined;
   }
@@ -67,7 +67,7 @@ export interface DomainGovernedArtifact extends $InterfaceDefinition {
     linksType: OsdkObjectLinks$DomainGovernedArtifact;
     strictProps: DomainGovernedArtifact.StrictProps;
     apiName: 'DomainGovernedArtifact';
-    description: 'Common governed interface for cloud-itonami/app-itonami-cloud-itonami-isic-6619 under ADR-2608130100 and ADR-0093.';
+    description: 'west-manifest gov/DomainGovernedArtifact (governance-core a209aca5): Governance shell carried by every governed artifact: digest of the last validation, execution mode, whether egress was permitted, and governance status. Replaces the per-repo DomainGovernedArtifact copies.';
     displayName: 'DomainGovernedArtifact';
     implementedBy: [];
     implements: [];
@@ -76,25 +76,25 @@ export interface DomainGovernedArtifact extends $InterfaceDefinition {
       /**
        *   display name: 'Egress Permitted',
        *
-       *   description: Green-Cross ADR-2608130100 egress posture (false by default).
+       *   description: True only when a reviewed egress rule allowed external traffic (Green-Cross default is egress-off).
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   display name: 'Execution Mode',
        *
-       *   description: Palantir OSDK governed execution mode.
+       *   description: VALIDATE_ONLY or VALIDATE_AND_EXECUTE.
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   display name: 'Governance Status',
        *
-       *   description: Fail-closed OSDK governance state.
+       *   description: Governance status label of the artifact.
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   display name: 'Validation Digest',
        *
-       *   description: SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.
+       *   description: SHA-256 of the last VALIDATE_ONLY result.
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
