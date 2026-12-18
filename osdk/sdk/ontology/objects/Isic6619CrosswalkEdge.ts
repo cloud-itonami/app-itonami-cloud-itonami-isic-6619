@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TransactionRecord } from './TransactionRecord.js';
-import type { ProcessingActor } from './ProcessingActor.js';
+import type { Isic6619ConceptNode } from './Isic6619ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SettlementBatch {
+export namespace Isic6619CrosswalkEdge {
   export type PropertyKeys =
-    | 'batchSequenceNumber'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isFinalized'
-    | 'networkCode'
-    | 'settlementDate'
-    | 'totalAmountMinor'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly processingActors: $SingleLinkAccessor<ProcessingActor>;
-    readonly transactions: TransactionRecord.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic6619ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatchSequenceNumber'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batchSequenceNumber: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -52,15 +58,15 @@ export namespace SettlementBatch {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -76,27 +82,33 @@ export namespace SettlementBatch {
     /**
      *   property status: active
      *
-     *   display name: 'IsFinalized'
+     *   display name: 'MappingRelation'
      */
-    readonly isFinalized: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NetworkCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly networkCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SettlementDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly settlementDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalAmountMinor'
+     *   display name: 'TargetConceptCode'
      */
-    readonly totalAmountMinor: $PropType['integer'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace SettlementBatch {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SettlementBatch, SettlementBatch.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic6619CrosswalkEdge, Isic6619CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SettlementBatch.Props = keyof SettlementBatch.Props,
-  > = $Osdk.Instance<SettlementBatch, OPTIONS, K>;
+    K extends keyof Isic6619CrosswalkEdge.Props = keyof Isic6619CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic6619CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SettlementBatch.Props = keyof SettlementBatch.Props,
+    K extends keyof Isic6619CrosswalkEdge.Props = keyof Isic6619CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SettlementBatch extends $ObjectTypeDefinition {
+export interface Isic6619CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SettlementBatch';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic6619CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SettlementBatch.ObjectSet;
-    props: SettlementBatch.Props;
-    linksType: SettlementBatch.Links;
-    strictProps: SettlementBatch.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'SettlementBatch';
-    description: 'A batch of transactions grouped for settlement finalization with the card networks.';
-    displayName: 'Settlement Batch';
+    objectSet: Isic6619CrosswalkEdge.ObjectSet;
+    props: Isic6619CrosswalkEdge.Props;
+    linksType: Isic6619CrosswalkEdge.Links;
+    strictProps: Isic6619CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic6619CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-6619 concepts to external registries.';
+    displayName: 'ISIC-6619 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,30 @@ export interface SettlementBatch extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      processingActors: $ObjectMetadata.Link<ProcessingActor, false>;
-      transactions: $ObjectMetadata.Link<TransactionRecord, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic6619ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchSequenceNumber'
+       *   display name: 'CanonicalTargetId'
        */
-      batchSequenceNumber: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,15 +193,15 @@ export interface SettlementBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +217,33 @@ export interface SettlementBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsFinalized'
+       *   display name: 'MappingRelation'
        */
-      isFinalized: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NetworkCode'
+       *   display name: 'OntologyVerificationState'
        */
-      networkCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SettlementDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      settlementDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalAmountMinor'
+       *   display name: 'TargetConceptCode'
        */
-      totalAmountMinor: $PropertyDef<'integer', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface SettlementBatch extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.SettlementBatch';
+    rid: 'ri.Isic6619CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SettlementBatch = {
+export const Isic6619CrosswalkEdge = {
   type: 'object',
-  apiName: 'SettlementBatch',
+  apiName: 'Isic6619CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SettlementBatch',
+    rid: 'ri.Isic6619CrosswalkEdge',
   },
-} satisfies SettlementBatch & { internalDoNotUseMetadata: { rid: string } } as SettlementBatch;
+} satisfies Isic6619CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic6619CrosswalkEdge;
