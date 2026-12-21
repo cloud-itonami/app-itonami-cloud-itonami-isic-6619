@@ -6,9 +6,9 @@
   "engines": {
     "node": ">=22.18 <25"
   },
-  "description": "Palantir Foundry OSDK & Kotoba OaC package for cloud-itonami/app-itonami-cloud-itonami-isic-6619 (ISIC-6619 Canonical Taxonomy) under ADR-2608130100 and ADR-0093.",
+  "description": "Palantir Foundry OSDK & Kotoba OaC package for cloud-itonami/app-itonami-cloud-itonami-isic-6619 (ISIC-6619 card settlement domain: jurisdiction assessment, fraud screening, settlement finalization, chargeback holds) under ADR-2608130100 and ADR-0093. Verification state hypothesis: domain-actor-osdk-replacing-taxonomy-stub.",
   "crossOntologyLinks": true,
-  "verificationState": "confirmed",
+  "verificationState": "hypothesis",
   "scripts": {
     "compile": "maker -i ontology.mts -o ontology.json",
     "build-sdk": "tsc --module NodeNext --moduleResolution NodeNext --target ES2022 --strict --skipLibCheck --declaration --outDir sdk/dist sdk/index.ts",

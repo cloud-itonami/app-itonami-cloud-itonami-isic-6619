@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { Isic6619SchemeEntry } from './Isic6619SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,28 +14,33 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace Isic6619Receipt {
+export namespace AuditLedgerEntry {
   export type PropertyKeys =
+    | 'action'
     | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entryHash'
     | 'executionMode'
     | 'governanceStatus'
+    | 'ledgerEntryId'
     | 'ontologyVerificationState'
-    | 'receiptId'
+    | 'payloadDigest'
+    | 'prevHash'
     | 'repositoryAnchorId'
-    | 'rootCid'
-    | 'schemeEntryId'
-    | 'storageBackend'
+    | 'subject'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'verifiedAt';
+    | 'validationDigest';
 
-  export interface Links {
-    readonly schemeEntry: $SingleLinkAccessor<Isic6619SchemeEntry>;
-  }
+  export type Links = {};
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'Action'
+     */
+    readonly action: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,6 +62,12 @@ export namespace Isic6619Receipt {
     /**
      *   property status: active
      *
+     *   display name: 'EntryHash'
+     */
+    readonly entryHash: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -70,15 +80,27 @@ export namespace Isic6619Receipt {
     /**
      *   property status: active
      *
+     *   display name: 'LedgerEntryId'
+     */
+    readonly ledgerEntryId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'OntologyVerificationState'
      */
     readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReceiptId'
+     *   display name: 'PayloadDigest'
      */
-    readonly receiptId: $PropType['string'];
+    readonly payloadDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PrevHash'
+     */
+    readonly prevHash: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,21 +110,9 @@ export namespace Isic6619Receipt {
     /**
      *   property status: active
      *
-     *   display name: 'RootCid'
+     *   display name: 'Subject'
      */
-    readonly rootCid: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SchemeEntryId'
-     */
-    readonly schemeEntryId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'StorageBackend'
-     */
-    readonly storageBackend: $PropType['string'] | undefined;
+    readonly subject: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -115,44 +125,38 @@ export namespace Isic6619Receipt {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VerifiedAt'
-     */
-    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<Isic6619Receipt, Isic6619Receipt.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<AuditLedgerEntry, AuditLedgerEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof Isic6619Receipt.Props = keyof Isic6619Receipt.Props,
-  > = $Osdk.Instance<Isic6619Receipt, OPTIONS, K>;
+    K extends keyof AuditLedgerEntry.Props = keyof AuditLedgerEntry.Props,
+  > = $Osdk.Instance<AuditLedgerEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof Isic6619Receipt.Props = keyof Isic6619Receipt.Props,
+    K extends keyof AuditLedgerEntry.Props = keyof AuditLedgerEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface Isic6619Receipt extends $ObjectTypeDefinition {
+export interface AuditLedgerEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'Isic6619Receipt';
-  primaryKeyApiName: 'receiptId';
+  apiName: 'AuditLedgerEntry';
+  primaryKeyApiName: 'ledgerEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: Isic6619Receipt.ObjectSet;
-    props: Isic6619Receipt.Props;
-    linksType: Isic6619Receipt.Links;
-    strictProps: Isic6619Receipt.StrictProps;
-    requiredProps: 'receiptId';
-    apiName: 'Isic6619Receipt';
-    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-6619.';
-    displayName: 'ISIC-6619 Yataverse Receipt';
+    objectSet: AuditLedgerEntry.ObjectSet;
+    props: AuditLedgerEntry.Props;
+    linksType: AuditLedgerEntry.Links;
+    strictProps: AuditLedgerEntry.StrictProps;
+    requiredProps: 'ledgerEntryId';
+    apiName: 'AuditLedgerEntry';
+    description: 'Hash-chained audit ledger entry (SHA-256 chain over the durable SQLite audit_ledger).';
+    displayName: 'Audit Ledger Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -165,13 +169,17 @@ export interface Isic6619Receipt extends $ObjectTypeDefinition {
     inverseInterfaceMap: {
       'gov.DomainGovernedArtifact': {};
     };
-    links: {
-      schemeEntry: $ObjectMetadata.Link<Isic6619SchemeEntry, false>;
-    };
+    links: {};
     pluralDisplayName: '';
-    primaryKeyApiName: 'receiptId';
+    primaryKeyApiName: 'ledgerEntryId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'Action'
+       */
+      action: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,6 +201,12 @@ export interface Isic6619Receipt extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntryHash'
+       */
+      entryHash: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -205,15 +219,27 @@ export interface Isic6619Receipt extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'LedgerEntryId'
+       */
+      ledgerEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'OntologyVerificationState'
        */
       ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReceiptId'
+       *   display name: 'PayloadDigest'
        */
-      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      payloadDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PrevHash'
+       */
+      prevHash: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -223,21 +249,9 @@ export interface Isic6619Receipt extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RootCid'
+       *   display name: 'Subject'
        */
-      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SchemeEntryId'
-       */
-      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'StorageBackend'
-       */
-      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
+      subject: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -250,28 +264,22 @@ export interface Isic6619Receipt extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VerifiedAt'
-       */
-      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.Isic6619Receipt';
+    rid: 'ri.AuditLedgerEntry';
     status: 'ACTIVE';
-    titleProperty: 'receiptId';
+    titleProperty: 'ledgerEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const Isic6619Receipt = {
+export const AuditLedgerEntry = {
   type: 'object',
-  apiName: 'Isic6619Receipt',
+  apiName: 'AuditLedgerEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'receiptId',
+  primaryKeyApiName: 'ledgerEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.Isic6619Receipt',
+    rid: 'ri.AuditLedgerEntry',
   },
-} satisfies Isic6619Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic6619Receipt;
+} satisfies AuditLedgerEntry & { internalDoNotUseMetadata: { rid: string } } as AuditLedgerEntry;

@@ -1,10 +1,12 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { Isic6619ConceptNode } from './Isic6619ConceptNode.js';
-import type { Isic6619Receipt } from './Isic6619Receipt.js';
+import type { JurisdictionAssessment } from './JurisdictionAssessment.js';
+import type { FraudScreening } from './FraudScreening.js';
+import type { SettlementBatch } from './SettlementBatch.js';
+import type { ChargebackHold } from './ChargebackHold.js';
 import type { RepositoryAnchor } from './RepositoryAnchor.js';
-import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,37 +20,42 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace Isic6619SchemeEntry {
+export namespace CardTransaction {
   export type PropertyKeys =
-    | 'canonicalParentScheme'
+    | 'authorizedAmountMinor'
     | 'canonicalTargetId'
-    | 'codebookDigest'
+    | 'cardRef'
+    | 'chargebackHeld'
+    | 'chargebackReleased'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
+    | 'jurisdictionIso3'
     | 'ontologyVerificationState'
     | 'repositoryAnchorId'
-    | 'revisionLabel'
-    | 'schemeCode'
-    | 'schemeEntryId'
+    | 'settled'
+    | 'settlementAmountMinor'
+    | 'transactionId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
-    readonly conceptNodes: Isic6619ConceptNode.ObjectSet;
-    readonly persistenceReceipts: Isic6619Receipt.ObjectSet;
+    readonly assessments: JurisdictionAssessment.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly chargebackHold: ChargebackHold.ObjectSet;
+    readonly fraudScreenings: FraudScreening.ObjectSet;
     readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly settlements: SettlementBatch.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CanonicalParentScheme'
+     *   display name: 'AuthorizedAmountMinor'
      */
-    readonly canonicalParentScheme: $PropType['string'] | undefined;
+    readonly authorizedAmountMinor: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -58,9 +65,21 @@ export namespace Isic6619SchemeEntry {
     /**
      *   property status: active
      *
-     *   display name: 'CodebookDigest'
+     *   display name: 'CardRef'
      */
-    readonly codebookDigest: $PropType['string'] | undefined;
+    readonly cardRef: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ChargebackHeld'
+     */
+    readonly chargebackHeld: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ChargebackReleased'
+     */
+    readonly chargebackReleased: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -88,6 +107,12 @@ export namespace Isic6619SchemeEntry {
     /**
      *   property status: active
      *
+     *   display name: 'JurisdictionIso3'
+     */
+    readonly jurisdictionIso3: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'OntologyVerificationState'
      */
     readonly ontologyVerificationState: $PropType['string'] | undefined;
@@ -100,21 +125,21 @@ export namespace Isic6619SchemeEntry {
     /**
      *   property status: active
      *
-     *   display name: 'RevisionLabel'
+     *   display name: 'Settled'
      */
-    readonly revisionLabel: $PropType['string'] | undefined;
+    readonly settled: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SchemeCode'
+     *   display name: 'SettlementAmountMinor'
      */
-    readonly schemeCode: $PropType['string'] | undefined;
+    readonly settlementAmountMinor: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SchemeEntryId'
+     *   display name: 'TransactionId'
      */
-    readonly schemeEntryId: $PropType['string'];
+    readonly transactionId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -130,35 +155,35 @@ export namespace Isic6619SchemeEntry {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<Isic6619SchemeEntry, Isic6619SchemeEntry.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<CardTransaction, CardTransaction.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof Isic6619SchemeEntry.Props = keyof Isic6619SchemeEntry.Props,
-  > = $Osdk.Instance<Isic6619SchemeEntry, OPTIONS, K>;
+    K extends keyof CardTransaction.Props = keyof CardTransaction.Props,
+  > = $Osdk.Instance<CardTransaction, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof Isic6619SchemeEntry.Props = keyof Isic6619SchemeEntry.Props,
+    K extends keyof CardTransaction.Props = keyof CardTransaction.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface Isic6619SchemeEntry extends $ObjectTypeDefinition {
+export interface CardTransaction extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'Isic6619SchemeEntry';
-  primaryKeyApiName: 'schemeEntryId';
+  apiName: 'CardTransaction';
+  primaryKeyApiName: 'transactionId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: Isic6619SchemeEntry.ObjectSet;
-    props: Isic6619SchemeEntry.Props;
-    linksType: Isic6619SchemeEntry.Links;
-    strictProps: Isic6619SchemeEntry.StrictProps;
-    requiredProps: 'schemeEntryId';
-    apiName: 'Isic6619SchemeEntry';
-    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISIC-6619).';
-    displayName: 'ISIC-6619 Scheme Entry';
+    objectSet: CardTransaction.ObjectSet;
+    props: CardTransaction.Props;
+    linksType: CardTransaction.Links;
+    strictProps: CardTransaction.StrictProps;
+    requiredProps: 'transactionId';
+    apiName: 'CardTransaction';
+    description: 'Card transaction intake record for settlement/chargeback processing. Holds only a tokenized cardRef; a raw PAN is never persisted (ADR-0093).';
+    displayName: 'Card Transaction';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -172,21 +197,23 @@ export interface Isic6619SchemeEntry extends $ObjectTypeDefinition {
       'gov.DomainGovernedArtifact': {};
     };
     links: {
-      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
-      conceptNodes: $ObjectMetadata.Link<Isic6619ConceptNode, true>;
-      persistenceReceipts: $ObjectMetadata.Link<Isic6619Receipt, true>;
+      assessments: $ObjectMetadata.Link<JurisdictionAssessment, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      chargebackHold: $ObjectMetadata.Link<ChargebackHold, true>;
+      fraudScreenings: $ObjectMetadata.Link<FraudScreening, true>;
       repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      settlements: $ObjectMetadata.Link<SettlementBatch, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'schemeEntryId';
+    primaryKeyApiName: 'transactionId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CanonicalParentScheme'
+       *   display name: 'AuthorizedAmountMinor'
        */
-      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
+      authorizedAmountMinor: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,9 +223,21 @@ export interface Isic6619SchemeEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CodebookDigest'
+       *   display name: 'CardRef'
        */
-      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      cardRef: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ChargebackHeld'
+       */
+      chargebackHeld: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ChargebackReleased'
+       */
+      chargebackReleased: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -226,6 +265,12 @@ export interface Isic6619SchemeEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'JurisdictionIso3'
+       */
+      jurisdictionIso3: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'OntologyVerificationState'
        */
       ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
@@ -238,21 +283,21 @@ export interface Isic6619SchemeEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RevisionLabel'
+       *   display name: 'Settled'
        */
-      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      settled: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SchemeCode'
+       *   display name: 'SettlementAmountMinor'
        */
-      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
+      settlementAmountMinor: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SchemeEntryId'
+       *   display name: 'TransactionId'
        */
-      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      transactionId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -266,21 +311,21 @@ export interface Isic6619SchemeEntry extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.Isic6619SchemeEntry';
+    rid: 'ri.CardTransaction';
     status: 'ACTIVE';
-    titleProperty: 'schemeEntryId';
+    titleProperty: 'transactionId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const Isic6619SchemeEntry = {
+export const CardTransaction = {
   type: 'object',
-  apiName: 'Isic6619SchemeEntry',
+  apiName: 'CardTransaction',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'schemeEntryId',
+  primaryKeyApiName: 'transactionId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.Isic6619SchemeEntry',
+    rid: 'ri.CardTransaction',
   },
-} satisfies Isic6619SchemeEntry & { internalDoNotUseMetadata: { rid: string } } as Isic6619SchemeEntry;
+} satisfies CardTransaction & { internalDoNotUseMetadata: { rid: string } } as CardTransaction;

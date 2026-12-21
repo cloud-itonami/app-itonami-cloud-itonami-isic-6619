@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { Isic6619ConceptNode } from './Isic6619ConceptNode.js';
+import type { CardTransaction } from './CardTransaction.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,25 +15,23 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace Isic6619CrosswalkEdge {
+export namespace FraudScreening {
   export type PropertyKeys =
     | 'canonicalTargetId'
-    | 'conceptNodeId'
     | 'createdAt'
-    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'mappingRelation'
     | 'ontologyVerificationState'
     | 'repositoryAnchorId'
-    | 'targetConceptCode'
-    | 'targetSchemeCode'
+    | 'screeningId'
+    | 'transactionId'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verdict';
 
   export interface Links {
-    readonly sourceConcept: $SingleLinkAccessor<Isic6619ConceptNode>;
+    readonly transaction: $SingleLinkAccessor<CardTransaction>;
   }
 
   export interface Props {
@@ -46,21 +44,9 @@ export namespace Isic6619CrosswalkEdge {
     /**
      *   property status: active
      *
-     *   display name: 'ConceptNodeId'
-     */
-    readonly conceptNodeId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CrosswalkEdgeId'
-     */
-    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -82,12 +68,6 @@ export namespace Isic6619CrosswalkEdge {
     /**
      *   property status: active
      *
-     *   display name: 'MappingRelation'
-     */
-    readonly mappingRelation: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'OntologyVerificationState'
      */
     readonly ontologyVerificationState: $PropType['string'] | undefined;
@@ -100,15 +80,15 @@ export namespace Isic6619CrosswalkEdge {
     /**
      *   property status: active
      *
-     *   display name: 'TargetConceptCode'
+     *   display name: 'ScreeningId'
      */
-    readonly targetConceptCode: $PropType['string'] | undefined;
+    readonly screeningId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'TargetSchemeCode'
+     *   display name: 'TransactionId'
      */
-    readonly targetSchemeCode: $PropType['string'] | undefined;
+    readonly transactionId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,38 +101,44 @@ export namespace Isic6619CrosswalkEdge {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Verdict'
+     */
+    readonly verdict: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<Isic6619CrosswalkEdge, Isic6619CrosswalkEdge.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<FraudScreening, FraudScreening.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof Isic6619CrosswalkEdge.Props = keyof Isic6619CrosswalkEdge.Props,
-  > = $Osdk.Instance<Isic6619CrosswalkEdge, OPTIONS, K>;
+    K extends keyof FraudScreening.Props = keyof FraudScreening.Props,
+  > = $Osdk.Instance<FraudScreening, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof Isic6619CrosswalkEdge.Props = keyof Isic6619CrosswalkEdge.Props,
+    K extends keyof FraudScreening.Props = keyof FraudScreening.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface Isic6619CrosswalkEdge extends $ObjectTypeDefinition {
+export interface FraudScreening extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'Isic6619CrosswalkEdge';
-  primaryKeyApiName: 'crosswalkEdgeId';
+  apiName: 'FraudScreening';
+  primaryKeyApiName: 'screeningId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: Isic6619CrosswalkEdge.ObjectSet;
-    props: Isic6619CrosswalkEdge.Props;
-    linksType: Isic6619CrosswalkEdge.Links;
-    strictProps: Isic6619CrosswalkEdge.StrictProps;
-    requiredProps: 'crosswalkEdgeId';
-    apiName: 'Isic6619CrosswalkEdge';
-    description: 'Deterministic typed crosswalk link connecting ISIC-6619 concepts to external registries.';
-    displayName: 'ISIC-6619 Crosswalk Edge';
+    objectSet: FraudScreening.ObjectSet;
+    props: FraudScreening.Props;
+    linksType: FraudScreening.Links;
+    strictProps: FraudScreening.StrictProps;
+    requiredProps: 'screeningId';
+    apiName: 'FraudScreening';
+    description: 'Fraud screening verdict record. An unresolved verdict HARD-holds settlement and chargeback release.';
+    displayName: 'Fraud Screening';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -166,10 +152,10 @@ export interface Isic6619CrosswalkEdge extends $ObjectTypeDefinition {
       'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceConcept: $ObjectMetadata.Link<Isic6619ConceptNode, false>;
+      transaction: $ObjectMetadata.Link<CardTransaction, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'crosswalkEdgeId';
+    primaryKeyApiName: 'screeningId';
     primaryKeyType: 'string';
     properties: {
       /**
@@ -181,21 +167,9 @@ export interface Isic6619CrosswalkEdge extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ConceptNodeId'
-       */
-      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CrosswalkEdgeId'
-       */
-      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,12 +191,6 @@ export interface Isic6619CrosswalkEdge extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MappingRelation'
-       */
-      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'OntologyVerificationState'
        */
       ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
@@ -235,15 +203,15 @@ export interface Isic6619CrosswalkEdge extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TargetConceptCode'
+       *   display name: 'ScreeningId'
        */
-      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      screeningId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetSchemeCode'
+       *   display name: 'TransactionId'
        */
-      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
+      transactionId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -256,22 +224,28 @@ export interface Isic6619CrosswalkEdge extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Verdict'
+       */
+      verdict: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.Isic6619CrosswalkEdge';
+    rid: 'ri.FraudScreening';
     status: 'ACTIVE';
-    titleProperty: 'crosswalkEdgeId';
+    titleProperty: 'screeningId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const Isic6619CrosswalkEdge = {
+export const FraudScreening = {
   type: 'object',
-  apiName: 'Isic6619CrosswalkEdge',
+  apiName: 'FraudScreening',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'crosswalkEdgeId',
+  primaryKeyApiName: 'screeningId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.Isic6619CrosswalkEdge',
+    rid: 'ri.FraudScreening',
   },
-} satisfies Isic6619CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic6619CrosswalkEdge;
+} satisfies FraudScreening & { internalDoNotUseMetadata: { rid: string } } as FraudScreening;

@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { Isic6619SchemeEntry } from './Isic6619SchemeEntry.js';
+import type { CardTransaction } from './CardTransaction.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,11 +15,11 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace BunruiTaikeiScheme {
-  export type PropertyKeys = 'canonicalCode' | 'schemeId';
+export namespace SekaiShushuDomain {
+  export type PropertyKeys = 'canonicalCode' | 'domainId';
 
   export interface Links {
-    readonly isic6619SchemeItems: Isic6619SchemeEntry.ObjectSet;
+    readonly isic6619DomainItems: CardTransaction.ObjectSet;
   }
 
   export interface Props {
@@ -34,39 +34,39 @@ export namespace BunruiTaikeiScheme {
      *
      *   display name: 'Canonical Parent ID'
      */
-    readonly schemeId: $PropType['string'];
+    readonly domainId: $PropType['string'];
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<BunruiTaikeiScheme, BunruiTaikeiScheme.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<SekaiShushuDomain, SekaiShushuDomain.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof BunruiTaikeiScheme.Props = keyof BunruiTaikeiScheme.Props,
-  > = $Osdk.Instance<BunruiTaikeiScheme, OPTIONS, K>;
+    K extends keyof SekaiShushuDomain.Props = keyof SekaiShushuDomain.Props,
+  > = $Osdk.Instance<SekaiShushuDomain, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof BunruiTaikeiScheme.Props = keyof BunruiTaikeiScheme.Props,
+    K extends keyof SekaiShushuDomain.Props = keyof SekaiShushuDomain.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface BunruiTaikeiScheme extends $ObjectTypeDefinition {
+export interface SekaiShushuDomain extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'oac.BunruiTaikeiScheme';
-  primaryKeyApiName: 'schemeId';
+  apiName: 'oac.SekaiShushuDomain';
+  primaryKeyApiName: 'domainId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: BunruiTaikeiScheme.ObjectSet;
-    props: BunruiTaikeiScheme.Props;
-    linksType: BunruiTaikeiScheme.Links;
-    strictProps: BunruiTaikeiScheme.StrictProps;
-    requiredProps: 'schemeId';
-    apiName: 'oac.BunruiTaikeiScheme';
+    objectSet: SekaiShushuDomain.ObjectSet;
+    props: SekaiShushuDomain.Props;
+    linksType: SekaiShushuDomain.Links;
+    strictProps: SekaiShushuDomain.StrictProps;
+    requiredProps: 'domainId';
+    apiName: 'oac.SekaiShushuDomain';
     description: undefined;
-    displayName: 'Bunrui Taikei Scheme';
+    displayName: 'Sekai Shushu Domain';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -76,10 +76,10 @@ export interface BunruiTaikeiScheme extends $ObjectTypeDefinition {
     interfaceMap: {};
     inverseInterfaceMap: {};
     links: {
-      isic6619SchemeItems: $ObjectMetadata.Link<Isic6619SchemeEntry, true>;
+      isic6619DomainItems: $ObjectMetadata.Link<CardTransaction, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'schemeId';
+    primaryKeyApiName: 'domainId';
     primaryKeyType: 'string';
     properties: {
       /**
@@ -93,23 +93,23 @@ export interface BunruiTaikeiScheme extends $ObjectTypeDefinition {
        *
        *   display name: 'Canonical Parent ID'
        */
-      schemeId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      domainId: $PropertyDef<'string', 'non-nullable', 'single'>;
     };
-    rid: 'ri.oac.BunruiTaikeiScheme';
+    rid: 'ri.oac.SekaiShushuDomain';
     status: 'ACTIVE';
-    titleProperty: 'schemeId';
+    titleProperty: 'domainId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const BunruiTaikeiScheme = {
+export const SekaiShushuDomain = {
   type: 'object',
-  apiName: 'oac.BunruiTaikeiScheme',
+  apiName: 'oac.SekaiShushuDomain',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'schemeId',
+  primaryKeyApiName: 'domainId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.oac.BunruiTaikeiScheme',
+    rid: 'ri.oac.SekaiShushuDomain',
   },
-} satisfies BunruiTaikeiScheme & { internalDoNotUseMetadata: { rid: string } } as BunruiTaikeiScheme;
+} satisfies SekaiShushuDomain & { internalDoNotUseMetadata: { rid: string } } as SekaiShushuDomain;

@@ -8,25 +8,13 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace confirmTaxonomyScheme {
+export namespace releaseChargebackHold {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    canonicalParentScheme: {
-      displayName: 'CanonicalParentScheme';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     canonicalTargetId: {
       displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'string';
-    };
-    codebookDigest: {
-      displayName: 'CodebookDigest';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
     createdAt: {
@@ -53,11 +41,29 @@ export namespace confirmTaxonomyScheme {
       nullable: false;
       type: 'string';
     };
+    held: {
+      displayName: 'Held';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    humanApprovalRef: {
+      displayName: 'HumanApprovalRef';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     ontologyVerificationState: {
       displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
+    };
+    released: {
+      displayName: 'Released';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
     };
     repositoryAnchorId: {
       displayName: 'RepositoryAnchorId';
@@ -65,20 +71,8 @@ export namespace confirmTaxonomyScheme {
       nullable: true;
       type: 'string';
     };
-    revisionLabel: {
-      displayName: 'RevisionLabel';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    schemeCode: {
-      displayName: 'SchemeCode';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    schemeEntryId: {
-      displayName: 'SchemeEntryId';
+    transactionId: {
+      displayName: 'TransactionId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -98,14 +92,10 @@ export namespace confirmTaxonomyScheme {
   };
 
   /**
-   * Confirm ISIC-6619 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
+   * ACTUATION: release a chargeback hold. Double release is rejected fail-closed. Requires human approval.
    */
   export interface Params {
-    readonly canonicalParentScheme: ActionParam.PrimitiveType<'string'>;
-
     readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly codebookDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -115,15 +105,17 @@ export namespace confirmTaxonomyScheme {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly held: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly humanApprovalRef: ActionParam.PrimitiveType<'string'>;
+
     readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly released: ActionParam.PrimitiveType<'boolean'>;
 
     readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly revisionLabel?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly schemeCode: ActionParam.PrimitiveType<'string'>;
-
-    readonly schemeEntryId: ActionParam.PrimitiveType<'string'>;
+    readonly transactionId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,70 +125,69 @@ export namespace confirmTaxonomyScheme {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Confirm ISIC-6619 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
+     * ACTUATION: release a chargeback hold. Double release is rejected fail-closed. Requires human approval.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: confirmTaxonomyScheme.Params,
+      args: releaseChargebackHold.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<confirmTaxonomyScheme.Params>,
+      args: ReadonlyArray<releaseChargebackHold.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Confirm ISIC-6619 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
+ * ACTUATION: release a chargeback hold. Double release is rejected fail-closed. Requires human approval.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} canonicalParentScheme
  * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
- * @param {ActionParam.PrimitiveType<"string">} codebookDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} held
+ * @param {ActionParam.PrimitiveType<"string">} humanApprovalRef
  * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"boolean">} released
  * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
- * @param {ActionParam.PrimitiveType<"string">} [revisionLabel]
- * @param {ActionParam.PrimitiveType<"string">} schemeCode
- * @param {ActionParam.PrimitiveType<"string">} schemeEntryId
+ * @param {ActionParam.PrimitiveType<"string">} transactionId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface confirmTaxonomyScheme extends ActionDefinition<confirmTaxonomyScheme.Signatures> {
+export interface releaseChargebackHold extends ActionDefinition<releaseChargebackHold.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'confirmTaxonomyScheme';
-    description: 'Confirm ISIC-6619 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.';
-    displayName: 'Confirm Taxonomy Scheme';
+    apiName: 'releaseChargebackHold';
+    description: 'ACTUATION: release a chargeback hold. Double release is rejected fail-closed. Requires human approval.';
+    displayName: 'Release Chargeback Hold';
     modifiedEntities: {
-      Isic6619SchemeEntry: {
+      ChargebackHold: {
         created: true;
         modified: false;
       };
     };
-    parameters: confirmTaxonomyScheme.ParamsDefinition;
-    rid: 'ri.action.confirm-taxonomy-scheme';
+    parameters: releaseChargebackHold.ParamsDefinition;
+    rid: 'ri.action.release-chargeback-hold';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'confirm-taxonomy-scheme';
+    unsanitizedApiName: 'release-chargeback-hold';
 
-    signatures: confirmTaxonomyScheme.Signatures;
+    signatures: releaseChargebackHold.Signatures;
   };
-  apiName: 'confirmTaxonomyScheme';
+  apiName: 'releaseChargebackHold';
   type: 'action';
-  unsanitizedApiName: 'confirm-taxonomy-scheme';
+  unsanitizedApiName: 'release-chargeback-hold';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const confirmTaxonomyScheme: confirmTaxonomyScheme = {
-  apiName: 'confirmTaxonomyScheme',
+export const releaseChargebackHold: releaseChargebackHold = {
+  apiName: 'releaseChargebackHold',
   type: 'action',
-  unsanitizedApiName: 'confirm-taxonomy-scheme',
+  unsanitizedApiName: 'release-chargeback-hold',
   osdkMetadata: $osdkMetadata,
 };

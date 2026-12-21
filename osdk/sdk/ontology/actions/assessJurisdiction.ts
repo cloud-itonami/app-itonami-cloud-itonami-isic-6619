@@ -8,17 +8,17 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace recordCrosswalkEdge {
+export namespace assessJurisdiction {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    canonicalTargetId: {
-      displayName: 'CanonicalTargetId';
+    assessmentId: {
+      displayName: 'AssessmentId';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
-    conceptNodeId: {
-      displayName: 'ConceptNodeId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -29,17 +29,17 @@ export namespace recordCrosswalkEdge {
       nullable: false;
       type: 'timestamp';
     };
-    crosswalkEdgeId: {
-      displayName: 'CrosswalkEdgeId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    evidenceChecklist: {
+      displayName: 'EvidenceChecklist';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -53,8 +53,8 @@ export namespace recordCrosswalkEdge {
       nullable: false;
       type: 'string';
     };
-    mappingRelation: {
-      displayName: 'MappingRelation';
+    jurisdictionIso3: {
+      displayName: 'JurisdictionIso3';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -71,14 +71,14 @@ export namespace recordCrosswalkEdge {
       nullable: true;
       type: 'string';
     };
-    targetConceptCode: {
-      displayName: 'TargetConceptCode';
+    specBasisRef: {
+      displayName: 'SpecBasisRef';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    targetSchemeCode: {
-      displayName: 'TargetSchemeCode';
+    transactionId: {
+      displayName: 'TransactionId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -98,32 +98,32 @@ export namespace recordCrosswalkEdge {
   };
 
   /**
-   * Record a verified crosswalk edge from ISIC-6619.
+   * Assess a transaction jurisdiction against the G2 regulatory catalog. Unknown ISO3 codes fail closed.
    */
   export interface Params {
-    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly assessmentId: ActionParam.PrimitiveType<'string'>;
 
-    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
-
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly evidenceChecklist: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
+    readonly jurisdictionIso3: ActionParam.PrimitiveType<'string'>;
 
     readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
+    readonly specBasisRef: ActionParam.PrimitiveType<'string'>;
 
-    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
+    readonly transactionId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,70 +133,70 @@ export namespace recordCrosswalkEdge {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record a verified crosswalk edge from ISIC-6619.
+     * Assess a transaction jurisdiction against the G2 regulatory catalog. Unknown ISO3 codes fail closed.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: recordCrosswalkEdge.Params,
+      args: assessJurisdiction.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<recordCrosswalkEdge.Params>,
+      args: ReadonlyArray<assessJurisdiction.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Record a verified crosswalk edge from ISIC-6619.
+ * Assess a transaction jurisdiction against the G2 regulatory catalog. Unknown ISO3 codes fail closed.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} assessmentId
  * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
- * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} evidenceChecklist
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} jurisdictionIso3
  * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
- * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
- * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
+ * @param {ActionParam.PrimitiveType<"string">} specBasisRef
+ * @param {ActionParam.PrimitiveType<"string">} transactionId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
+export interface assessJurisdiction extends ActionDefinition<assessJurisdiction.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'recordCrosswalkEdge';
-    description: 'Record a verified crosswalk edge from ISIC-6619.';
-    displayName: 'Record Crosswalk Edge';
+    apiName: 'assessJurisdiction';
+    description: 'Assess a transaction jurisdiction against the G2 regulatory catalog. Unknown ISO3 codes fail closed.';
+    displayName: 'Assess Jurisdiction';
     modifiedEntities: {
-      Isic6619CrosswalkEdge: {
+      JurisdictionAssessment: {
         created: true;
         modified: false;
       };
     };
-    parameters: recordCrosswalkEdge.ParamsDefinition;
-    rid: 'ri.action.record-crosswalk-edge';
+    parameters: assessJurisdiction.ParamsDefinition;
+    rid: 'ri.action.assess-jurisdiction';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'record-crosswalk-edge';
+    unsanitizedApiName: 'assess-jurisdiction';
 
-    signatures: recordCrosswalkEdge.Signatures;
+    signatures: assessJurisdiction.Signatures;
   };
-  apiName: 'recordCrosswalkEdge';
+  apiName: 'assessJurisdiction';
   type: 'action';
-  unsanitizedApiName: 'record-crosswalk-edge';
+  unsanitizedApiName: 'assess-jurisdiction';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const recordCrosswalkEdge: recordCrosswalkEdge = {
-  apiName: 'recordCrosswalkEdge',
+export const assessJurisdiction: assessJurisdiction = {
+  apiName: 'assessJurisdiction',
   type: 'action',
-  unsanitizedApiName: 'record-crosswalk-edge',
+  unsanitizedApiName: 'assess-jurisdiction',
   osdkMetadata: $osdkMetadata,
 };

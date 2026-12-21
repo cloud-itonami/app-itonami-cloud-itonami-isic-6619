@@ -1,96 +1,132 @@
 ; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-6619
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+; Verification state is hypothesis: this domain OSDK replaces the generic taxonomy stub
+; and makes no deterministic codebook claim (see ontology-classification.json).
 
 (ontology cloud.itonami.isic6619.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:verification-state :confirmed)
-  (:as-of "2026-12-17")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-21")
   (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-6619")
   (:iri-base "https://itonami.cloud/ns/isic-6619#")
   (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :isic-6619/Isic6619SchemeEntry
+  (class :isic-6619/CardTransaction
     (:extends [:kotoba/Resource])
-    (:implements [:gov/DomainGovernedArtifact :oac/SangyoKeizaiBunrui])
-    (:verification-state :confirmed)
-    (:primary-key :isic-6619/schemeEntryId)
-    (:required [:isic-6619/schemeEntryId :isic-6619/schemeCode :isic-6619/canonicalParentScheme :isic-6619/codebookDigest :isic-6619/revisionLabel])
-    (:invariant "Confirmed deterministically from official codebook + itonami/ontology/oac-keisan-shushu.kotoba.")
-    (:meaning "Canonical scheme entry implementing oac.SangyoKeizaiBunrui (ISIC-6619)"))
+    (:implements [:gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :isic-6619/transactionId)
+    (:required [:isic-6619/transactionId :isic-6619/jurisdictionIso3 :isic-6619/cardRef])
+    (:invariant "Holds only a tokenized cardRef; a raw PAN is never persisted (ADR-0093).")
+    (:meaning "Card transaction intake record for settlement/chargeback processing"))
 
-  (class :isic-6619/Isic6619ConceptNode
+  (class :isic-6619/JurisdictionAssessment
     (:extends [:kotoba/Resource])
-    (:implements [:gov/DomainGovernedArtifact :oac/SangyoKeizaiBunrui])
-    (:verification-state :confirmed)
-    (:primary-key :isic-6619/conceptNodeId)
-    (:required [:isic-6619/conceptNodeId :isic-6619/classificationCode :isic-6619/canonicalLabel :isic-6619/hierarchyDepth :isic-6619/parentConceptCode :isic-6619/schemeEntryId])
-    (:invariant "Every concept node binds to a schemeEntryId and official classificationCode.")
-    (:meaning "Individual node in ISIC-6619 hierarchy"))
+    (:implements [:gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :isic-6619/assessmentId)
+    (:required [:isic-6619/assessmentId :isic-6619/transactionId :isic-6619/jurisdictionIso3])
+    (:invariant "Unknown ISO3 fails closed; evidence checklist must be complete.")
+    (:meaning "Per-transaction jurisdiction assessment against the G2 catalog"))
 
-  (class :isic-6619/Isic6619CrosswalkEdge
+  (class :isic-6619/FraudScreening
     (:extends [:kotoba/Resource])
-    (:implements [:gov/DomainGovernedArtifact :oac/SangyoKeizaiBunrui])
-    (:verification-state :confirmed)
-    (:primary-key :isic-6619/crosswalkEdgeId)
-    (:required [:isic-6619/crosswalkEdgeId :isic-6619/targetSchemeCode :isic-6619/targetConceptCode :isic-6619/mappingRelation :isic-6619/conceptNodeId])
-    (:invariant "Crosswalk edges carry non-empty targetSchemeCode and explicit mappingRelation.")
-    (:meaning "Cross-scheme semantic mapping edge for ISIC-6619"))
+    (:implements [:gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :isic-6619/screeningId)
+    (:required [:isic-6619/screeningId :isic-6619/transactionId :isic-6619/verdict])
+    (:invariant "An unresolved verdict HARD-holds settlement and chargeback release.")
+    (:meaning "Fraud screening verdict record"))
 
-  (class :isic-6619/Isic6619Receipt
+  (class :isic-6619/SettlementBatch
     (:extends [:kotoba/Resource])
-    (:implements [:gov/DomainGovernedArtifact :oac/SangyoKeizaiBunrui])
-    (:verification-state :confirmed)
-    (:primary-key :isic-6619/receiptId)
-    (:required [:isic-6619/receiptId :isic-6619/rootCid :isic-6619/storageBackend :isic-6619/verifiedAt :isic-6619/schemeEntryId])
-    (:invariant "r2Used=false; every receipt records a valid CIDv1 rootCid.")
-    (:meaning "Content-addressed Backblaze B2 persistence receipt for ISIC-6619"))
+    (:implements [:gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :isic-6619/settlementNumber)
+    (:required [:isic-6619/settlementNumber :isic-6619/transactionId :isic-6619/amountMinor])
+    (:invariant "Settlement never exceeds the authorized amount; double settlement rejected.")
+    (:meaning "Finalized settlement batch record"))
 
-  (relation :isic-6619/schemeToConceptNodes
-    (:from :isic-6619/Isic6619SchemeEntry)
-    (:to :isic-6619/Isic6619ConceptNode)
-    (:foreign-key :isic-6619/schemeEntryId))
+  (class :isic-6619/ChargebackHold
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :isic-6619/transactionId)
+    (:required [:isic-6619/transactionId :isic-6619/held :isic-6619/released])
+    (:invariant "Double chargeback release rejected fail-closed.")
+    (:meaning "Chargeback hold record"))
 
-  (relation :isic-6619/conceptToCrosswalkEdges
-    (:from :isic-6619/Isic6619ConceptNode)
-    (:to :isic-6619/Isic6619CrosswalkEdge)
-    (:foreign-key :isic-6619/conceptNodeId))
+  (class :isic-6619/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :isic-6619/ledgerEntryId)
+    (:required [:isic-6619/ledgerEntryId :isic-6619/action :isic-6619/subject :isic-6619/payloadDigest :isic-6619/prevHash :isic-6619/entryHash])
+    (:invariant "SHA-256 hash-chained audit ledger; tampering breaks the chain.")
+    (:meaning "Hash-chained audit ledger entry over the durable SQLite audit_ledger"))
 
-  (relation :isic-6619/schemeToReceipts
-    (:from :isic-6619/Isic6619SchemeEntry)
-    (:to :isic-6619/Isic6619Receipt)
-    (:foreign-key :isic-6619/schemeEntryId))
+  (relation :isic-6619/transactionToAssessment
+    (:from :isic-6619/CardTransaction)
+    (:to :isic-6619/JurisdictionAssessment)
+    (:foreign-key :isic-6619/transactionId))
+
+  (relation :isic-6619/transactionToFraudScreenings
+    (:from :isic-6619/CardTransaction)
+    (:to :isic-6619/FraudScreening)
+    (:foreign-key :isic-6619/transactionId))
+
+  (relation :isic-6619/transactionToSettlements
+    (:from :isic-6619/CardTransaction)
+    (:to :isic-6619/SettlementBatch)
+    (:foreign-key :isic-6619/transactionId))
+
+  (relation :isic-6619/transactionToChargebackHold
+    (:from :isic-6619/CardTransaction)
+    (:to :isic-6619/ChargebackHold)
+    (:foreign-key :isic-6619/transactionId))
 
   (cross-relation :isic-6619/isic6619ToRepositoryAnchor
-    (:from :isic-6619/Isic6619SchemeEntry)
+    (:from :isic-6619/CardTransaction)
     (:target-ontology "west-manifest.governance-core")
     (:to :gov/RepositoryAnchor)
     (:foreign-key :isic-6619/repositoryAnchorId))
 
   (cross-relation :isic-6619/isic6619ToCanonicalParent
-    (:from :isic-6619/Isic6619SchemeEntry)
+    (:from :isic-6619/CardTransaction)
     (:target-ontology "itonami.oac.keisan.shushu")
-    (:to :oac/BunruiTaikeiScheme)
+    (:to :oac/SekaiShushuDomain)
     (:foreign-key :isic-6619/canonicalTargetId))
 
-  (action :isic-6619/confirm-taxonomy-scheme
-    (:target :isic-6619/Isic6619SchemeEntry)
+  (action :isic-6619/intake-transaction
+    (:target :isic-6619/CardTransaction)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Confirm ISIC-6619 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run."))
+    (:meaning "Intake a card transaction; only a tokenized cardRef is stored."))
 
-  (action :isic-6619/register-concept-node
-    (:target :isic-6619/Isic6619ConceptNode)
+  (action :isic-6619/assess-jurisdiction
+    (:target :isic-6619/JurisdictionAssessment)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Deterministically register a ISIC-6619 concept node from the official codebook."))
+    (:meaning "Assess a transaction jurisdiction against the G2 catalog."))
 
-  (action :isic-6619/record-crosswalk-edge
-    (:target :isic-6619/Isic6619CrosswalkEdge)
+  (action :isic-6619/screen-fraud
+    (:target :isic-6619/FraudScreening)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Record a verified crosswalk edge from ISIC-6619."))
+    (:meaning "Record a fraud screening verdict (clear/unresolved)."))
 
+  (action :isic-6619/finalize-settlement
+    (:target :isic-6619/SettlementBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "ACTUATION: finalize a settlement batch; requires human approval."))
+
+  (action :isic-6619/release-chargeback-hold
+    (:target :isic-6619/ChargebackHold)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "ACTUATION: release a chargeback hold; requires human approval."))
 )

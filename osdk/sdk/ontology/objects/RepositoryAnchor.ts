@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { Isic6619SchemeEntry } from './Isic6619SchemeEntry.js';
+import type { CardTransaction } from './CardTransaction.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,7 +19,7 @@ export namespace RepositoryAnchor {
   export type PropertyKeys = 'org' | 'repoId' | 'verificationState';
 
   export interface Links {
-    readonly isic6619GovernedRecords: Isic6619SchemeEntry.ObjectSet;
+    readonly isic6619GovernedRecords: CardTransaction.ObjectSet;
   }
 
   export interface Props {
@@ -82,7 +82,7 @@ export interface RepositoryAnchor extends $ObjectTypeDefinition {
     interfaceMap: {};
     inverseInterfaceMap: {};
     links: {
-      isic6619GovernedRecords: $ObjectMetadata.Link<Isic6619SchemeEntry, true>;
+      isic6619GovernedRecords: $ObjectMetadata.Link<CardTransaction, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'repoId';
