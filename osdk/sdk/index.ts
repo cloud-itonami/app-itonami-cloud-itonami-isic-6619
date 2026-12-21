@@ -1,16 +1,24 @@
-export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
+export {
+  assessJurisdiction,
+  finalizeSettlement,
+  intakeTransaction,
+  releaseChargebackHold,
+  screenFraud,
+} from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
+  AuditLedgerEntry,
+  CardTransaction,
+  ChargebackHold,
+  FraudScreening,
   RepositoryAnchor,
-  Isic6619ConceptNode,
-  Isic6619CrosswalkEdge,
-  Isic6619Receipt,
-  Isic6619SchemeEntry,
-  BunruiTaikeiScheme,
+  JurisdictionAssessment,
+  SekaiShushuDomain,
+  SettlementBatch,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
