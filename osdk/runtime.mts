@@ -46,6 +46,10 @@ export {
   encodeIso8583,
   evaluateAuthorizationPolicy,
 } from "./iso8583-adapter.mts";
+export { SoftwareTestHsmAdapter, HardwareHsmGateAdapter, HARDWARE_HSM_DESCRIPTORS, hardwareHsmDescriptorFor, evaluatePciDssPosture, PCI_HSM_GATE, SOFTWARE_TEST_HSM_MODE, HsmGateError, HsmPortError } from "./pci-hsm-ontology.mts";
+export type { HsmPort, PciArchitectureFacts, PciPostureAssessment, PciRequirementAssessment, HardwareHsmDescriptor, HardwareHsmVendorKey } from "./pci-hsm-ontology.mts";
+export { StanLedger, FrameDecoder, frameIsoMessage, assertLoopbackHost, handleSwitchMessage, generateLoopbackTestTlsMaterial, cleanupLoopbackTestTlsMaterial, startLoopbackTlsSwitchServer, connectLoopbackTlsClient, sendFramedOverSocket, LiveIso8583SchemeLink, SwitchGateError, SwitchFrameError, SWITCH_GATE, MAX_FRAME_BYTES, assertNoRawPanInText, tokenizeField2 } from "./iso8583-tcp-switch.mts";
+export type { SwitchReceipt, StanLedgerEntry, LoopbackTestTlsMaterial, LoopbackSwitchServer } from "./iso8583-tcp-switch.mts";
 
 const osdkDir = import.meta.dirname;
 const SECRET_PATTERNS = [
