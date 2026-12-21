@@ -83,12 +83,12 @@ describe("cloud-itonami/app-itonami-cloud-itonami-isic-6619 Palantir OSDK & Koto
 
   it("enforces VALIDATE_ONLY -> VALIDATE_AND_EXECUTE and Green-Cross fail-closed", () => {
     const runtime = createDomainOsdkRuntime();
-    const firstAction = Object.keys(ACTION_BINDINGS)[0] as ActionApiName;
+    const firstAction = "intake-transaction" as ActionApiName;
     const binding = ACTION_BINDINGS[firstAction];
     assert.equal(runtime.executeAction(firstAction, "VALIDATE_ONLY", { egressPermitted: false }).ok, false);
     assert.equal(runtime.executeAction(firstAction, "VALIDATE_ONLY", { [binding.primaryKey]: "id-1", egressPermitted: true }).ok, false);
     const payload: Record<string, unknown> = {
-      [binding.primaryKey]: "id-valid-001", egressPermitted: false, executionMode: "VALIDATE_ONLY", governanceStatus: "admitted", createdAt: "2026-12-15T00:00:00.000Z",
+      [binding.primaryKey]: "id-valid-001", jurisdictionIso3: "USA", authorizedAmountMinor: 100, settlementAmountMinor: 100, egressPermitted: false, executionMode: "VALIDATE_ONLY", governanceStatus: "admitted", createdAt: "2026-12-15T00:00:00.000Z",
     };
     payload.validationDigest = computeValidationDigest(payload);
     assert.equal(runtime.executeAction(firstAction, "VALIDATE_ONLY", payload).ok, true);
@@ -230,5 +230,55 @@ describe("cloud-itonami/app-itonami-cloud-itonami-isic-6619 Palantir OSDK & Koto
     assert.equal(live.egressPermitted, false);
     assert.equal(live.gate, "VISA-MASTERCARD-SCHEME-BIN-PCI-DSS");
     assert.throws(() => live.processAuthorization(), /VISA-MASTERCARD-SCHEME-BIN-PCI-DSS/);
+  });
+});
+
+describe("runtime facade wires domain guards and durable store", () => {
+  it("rejects raw PAN, unknown jurisdiction and unapproved actuation; persists across reopen", () => {
+    const dir = mkdtempSync(join(process.env.TMPDIR ?? "/tmp", "isic6619-runtime-"));
+    const dbPath = join(dir, "runtime.db");
+    try {
+      const runtime = createDomainOsdkRuntime({ dbPath });
+      // Raw PAN in a non-intake field -> fail closed.
+      const rawPan = runtime.executeAction("intake-transaction", "VALIDATE_AND_EXECUTE", {
+        transactionId: "tx-raw", jurisdictionIso3: SYNTHETIC_PAN, authorizedAmountMinor: 100, settlementAmountMinor: 100, egressPermitted: false,
+      });
+      assert.equal(rawPan.ok, false);
+      assert.equal(rawPan.reason, "UNKNOWN_JURISDICTION");
+      // Unknown ISO3 jurisdiction -> fail closed.
+      const unknownJur = runtime.executeAction("intake-transaction", "VALIDATE_AND_EXECUTE", {
+        transactionId: "tx-fra", jurisdictionIso3: "FRA", authorizedAmountMinor: 100, settlementAmountMinor: 100, egressPermitted: false,
+      });
+      assert.equal(unknownJur.ok, false);
+      assert.equal(unknownJur.reason, "UNKNOWN_JURISDICTION");
+      // Intake a valid transaction, then actuation without approval escalates. VALIDATE_ONLY returns a digest.
+      const intake = runtime.executeAction("intake-transaction", "VALIDATE_AND_EXECUTE", {
+        transactionId: "tx-rt", jurisdictionIso3: "USA", authorizedAmountMinor: 5000, settlementAmountMinor: 5000, syntheticPan: SYNTHETIC_PAN, egressPermitted: false,
+      });
+      assert.equal(intake.ok, true, JSON.stringify(intake));
+      assert.ok(!JSON.stringify(runtime.listObjects("CardTransaction")).includes(SYNTHETIC_PAN));
+      const dry = runtime.executeAction("finalize-settlement", "VALIDATE_ONLY", {
+        settlementNumber: "USA-STL-tx-rt", transactionId: "tx-rt", jurisdictionIso3: "USA", amountMinor: 5000, egressPermitted: false,
+      });
+      assert.equal(dry.ok, false);
+      assert.equal(dry.escalated, true);
+      assert.equal(dry.reason, "PHASE_APPROVAL_REQUIRED");
+      assert.match(dry.receipt?.validationDigest ?? "", /^[0-9a-f]{64}$/);
+      const noApproval = runtime.executeAction("finalize-settlement", "VALIDATE_AND_EXECUTE", {
+        settlementNumber: "USA-STL-tx-rt", transactionId: "tx-rt", jurisdictionIso3: "USA", amountMinor: 5000, egressPermitted: false,
+      });
+      assert.equal(noApproval.ok, false);
+      assert.equal(noApproval.escalated, true);
+      runtime.close();
+      // Reopen: durable rows and audit chain survive.
+      const reopened = createDomainOsdkRuntime({ dbPath });
+      assert.ok(reopened.listObjects("CardTransaction").length >= 1);
+      assert.equal(reopened.verifyAuditChain().ok, true);
+      assert.equal(reopened.getJurisdictionCoverage(["USA", "FRA"]).covered, 1);
+      assert.equal(reopened.getSettlementSummary().settledCount, 0);
+      reopened.close();
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 });
