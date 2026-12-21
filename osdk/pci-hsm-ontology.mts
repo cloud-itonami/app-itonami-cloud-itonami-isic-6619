@@ -245,11 +245,11 @@ export class HardwareHsmGateAdapter implements HsmPort {
     );
   }
 
-  tokenizePan(): never { return this.#refuse("tokenizePan"); }
-  computeMac(): never { return this.#refuse("computeMac"); }
-  verifyMac(): never { return this.#refuse("verifyMac"); }
-  computeArpc(): never { return this.#refuse("computeArpc"); }
-  translatePinBlockOpaque(): never { return this.#refuse("translatePinBlockOpaque"); }
+  tokenizePan(_opaqueKeyHandle?: string, _syntheticPan?: string): never { return this.#refuse("tokenizePan"); }
+  computeMac(_opaqueKeyHandle?: string, _payloadBytes?: Uint8Array): never { return this.#refuse("computeMac"); }
+  verifyMac(_opaqueKeyHandle?: string, _payloadBytes?: Uint8Array, _macHex?: string): never { return this.#refuse("verifyMac"); }
+  computeArpc(_opaqueKeyHandle?: string, _arqcHex?: string, _arcHex?: string): never { return this.#refuse("computeArpc"); }
+  translatePinBlockOpaque(_srcHandle?: string, _dstHandle?: string, _opaquePinBlockHex?: string): never { return this.#refuse("translatePinBlockOpaque"); }
 }
 
 // ---------------------------------------------------------------------------
