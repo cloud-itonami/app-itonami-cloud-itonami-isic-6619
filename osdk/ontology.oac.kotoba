@@ -129,4 +129,31 @@
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
     (:meaning "ACTUATION: release a chargeback hold; requires human approval."))
+
+  (class :isic-6619/HsmKeyHandle
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :isic-6619/keyHandle)
+    (:required [:isic-6619/keyHandle :isic-6619/hsmMode])
+    (:invariant "Opaque handle only; zero raw key material is ever stored (ADR-0093). Software test mode is non-fips-test-only.")
+    (:meaning "Non-exportable HSM key handle for tokenization, MAC, ARPC and PIN-block translation"))
+
+  (class :isic-6619/PciControlAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :isic-6619/assessmentId)
+    (:required [:isic-6619/assessmentId :isic-6619/standard :isic-6619/saqScope])
+    (:invariant "Readiness evaluation only; pciCertified stays false without a QSA AOC, and AOC verification requires the owner.")
+    (:meaning "PCI-DSS v4.0.1 twelve-requirement control readiness assessment"))
+
+  (class :isic-6619/SwitchMessageReceipt
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :isic-6619/stan)
+    (:required [:isic-6619/stan :isic-6619/terminalId :isic-6619/responseCode])
+    (:invariant "Holds only a tokenized card reference and digests; a raw PAN is never persisted.")
+    (:meaning "ISO 8583 loopback TLS switch message receipt with STAN deduplication"))
 )

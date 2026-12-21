@@ -24,7 +24,7 @@ import { tokenizeSyntheticPan, luhnValid } from "./domain.mts";
 
 export const LIVE_RAIL_GATE = "VISA-MASTERCARD-SCHEME-BIN-PCI-DSS" as const;
 
-export const SUPPORTED_MTIS = ["0100", "0110", "0200", "0210", "0400", "0410"] as const;
+export const SUPPORTED_MTIS = ["0800", "0810", "0100", "0110", "0200", "0210", "0400", "0410"] as const;
 export type IsoMti = (typeof SUPPORTED_MTIS)[number];
 
 // Field formats: fixed-length numeric/alpha, LL (2-digit length), LLL (3-digit length).
@@ -59,18 +59,27 @@ function isSupportedMti(mti: string): mti is IsoMti {
   return (SUPPORTED_MTIS as readonly string[]).includes(mti);
 }
 
-function bitmapForFields(fieldNumbers: readonly number[]): string {
-  const bits = new Array<boolean>(64).fill(false);
-  for (const n of fieldNumbers) {
-    if (n < 2 || n > 64) throw new Error(`ISO8583: field ${n} outside primary bitmap range 2..64`);
-    bits[n - 1] = true;
-  }
+function bitmapHexForBits(bits: readonly boolean[]): string {
   let hex = "";
   for (let i = 0; i < 64; i += 4) {
     const nibble = bits.slice(i, i + 4).reduce((acc, bit, j) => acc + (bit ? 1 << (3 - j) : 0), 0);
     hex += nibble.toString(16).toUpperCase();
   }
   return hex;
+}
+
+function bitmapForFields(fieldNumbers: readonly number[]): string {
+  const primary = new Array<boolean>(64).fill(false);
+  const secondary = new Array<boolean>(64).fill(false);
+  let hasSecondary = false;
+  for (const n of fieldNumbers) {
+    if (n < 2 || n > 128) throw new Error(`ISO8583: field ${n} outside bitmap range 2..128`);
+    if (n <= 64) primary[n - 1] = true;
+    else { secondary[n - 65] = true; hasSecondary = true; }
+  }
+  if (hasSecondary) primary[0] = true;
+  const primaryHex = bitmapHexForBits(primary);
+  return hasSecondary ? primaryHex + bitmapHexForBits(secondary) : primaryHex;
 }
 
 function fieldsFromBitmap(bitmapHex: string): number[] {
@@ -153,11 +162,13 @@ export function decodeIso8583(wire: string): Iso8583Message {
   const mti = wire.slice(0, 4);
   if (!isSupportedMti(mti)) throw new Error(`ISO8583: unsupported MTI ${mti}`);
   const bitmap = wire.slice(4, 20);
-  const fieldNumbers = fieldsFromBitmap(bitmap);
-  if (fieldNumbers.includes(1)) {
-    throw new Error("ISO8583: secondary bitmap (bit 1) is not supported by this structural codec");
-  }
+  let fieldNumbers = fieldsFromBitmap(bitmap);
   const offset = { value: 20 };
+  if (fieldNumbers.includes(1)) {
+    const secondaryFields = fieldsFromBitmap(wire.slice(20, 36)).map((n) => n + 64);
+    fieldNumbers = fieldNumbers.filter((n) => n !== 1).concat(secondaryFields);
+    offset.value = 36;
+  }
   const fields: Record<number, string> = {};
   for (const n of fieldNumbers) fields[n] = decodeField(wire, offset, n);
   if (offset.value !== wire.length) {
